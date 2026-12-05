@@ -146,7 +146,8 @@ return [
     'demoPurchaseCodeAllow' => true,
     'demoPurchaseCode' => '',
     'updaterEnabled' => 'true',
-    'headerkeys' => 'Bearer sLAEuLH83WuGmg8iJGDSxQiavZ2TF1ba',
+    // Envato personal token, read from the environment. Never hardcode it here.
+    'headerkeys' => env('ENVATO_API_TOKEN', ''),
 
     'api_url' => 'https://api.envato.com',
     'download_path' => '/../../../../..'

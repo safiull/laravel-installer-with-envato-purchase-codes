@@ -10,7 +10,9 @@ class EnvatoService
     public function __construct()
     {
         $this->apiUrl = config('installer.api_url') ? config('installer.api_url') : 'https://api.envato.com';
-        $this->headerKey = config('installer.headerkeys') ? config('installer.headerkeys') : 'Bearer sLAEuLH83WuGmg8iJGDSxQiavZ2TF1ba';
+        // No built-in token: the Envato personal token must come from the app's config / ENVATO_API_TOKEN.
+        $token = config('installer.headerkeys') ?: env('ENVATO_API_TOKEN');
+        $this->headerKey = $token ? 'Bearer ' . preg_replace('/^Bearer\s*/i', '', trim($token)) : '';
     }
 
     public function apiCall($endPoint, $requestData = null, $method = 'GET')
